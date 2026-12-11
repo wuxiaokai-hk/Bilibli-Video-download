@@ -50,7 +50,7 @@ Files are saved as `downloads/<series title>/<part title> [BVid].mp4`. Finished 
 ## Notes
 
 - **Login:** `-b chrome` reads cookies from Chrome, and macOS will ask for Keychain access the first time. For Safari, give Terminal Full Disk Access. 4K and high-frame-rate formats also need a 大会员 (premium) account.
-- **HTTP Error 403:** run `pip install -U yt-dlp` and try again; the tool already prefers H.264 streams and sends the Referer header, which fixes most 403s.
+- **HTTP 403 / 567 errors:** Bilibili's video servers reject requests without a `Referer` (403) or without a `Range` header (567). The tool sends both: it downloads in 10 MB chunks. If errors return, run `pip install -U yt-dlp`.
 - **If it breaks:** run `pip install -U yt-dlp`. Bilibili changes its site often.
 - **Use responsibly:** this is for personal offline viewing. Don't re-upload or redistribute other creators' videos.
 

@@ -44,6 +44,9 @@ def test_opts_default():
     assert "height<=1080" in o["format"]
     assert o["merge_output_format"] == "mp4"
     assert "cookiesfrombrowser" not in o
+    # Bilibili CDN needs Referer + Range (chunked) requests
+    assert o["http_headers"] == {"Referer": "https://www.bilibili.com/"}
+    assert o["http_chunk_size"] > 0
 
 
 def test_opts_browser_and_subs_only():
