@@ -42,6 +42,14 @@ def build_ydl_opts(o: Options) -> dict:
         "noplaylist": False,
         "ignoreerrors": "only_download",
         "windowsfilenames": True,
+        # Prefer H.264 (avc) over AV1/HEVC: Bilibili's AV1 streams often 403 on
+        # download, and H.264 plays in QuickTime on every Mac.
+        "format_sort": ["vcodec:h264", "res", "acodec:aac"],
+        # Bilibili's CDN rejects media requests without these headers.
+        "http_headers": {
+            "Referer": "https://www.bilibili.com/",
+            "Origin": "https://www.bilibili.com",
+        },
     }
     if o.quality == "audio":
         opts["merge_output_format"] = None

@@ -5,8 +5,10 @@ A small command-line tool for downloading Bilibili videos, either single parts (
 ## Install (macOS)
 
 ```bash
-brew install ffmpeg          # needed to merge Bilibili's separate video + audio streams
-cd bili-dl
+# ffmpeg merges Bilibili's separate video and audio streams
+brew install ffmpeg
+git clone https://github.com/wuxiaokai-hk/bilibli-video-download
+cd bilibli-video-download
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 ```
@@ -48,6 +50,7 @@ Files are saved as `downloads/<series title>/<part title> [BVid].mp4`. Finished 
 ## Notes
 
 - **Login:** `-b chrome` reads cookies from Chrome, and macOS will ask for Keychain access the first time. For Safari, give Terminal Full Disk Access. 4K and high-frame-rate formats also need a 大会员 (premium) account.
+- **HTTP Error 403:** run `pip install -U yt-dlp` and try again; the tool already prefers H.264 streams and sends the Referer header, which fixes most 403s.
 - **If it breaks:** run `pip install -U yt-dlp`. Bilibili changes its site often.
 - **Use responsibly:** this is for personal offline viewing. Don't re-upload or redistribute other creators' videos.
 
