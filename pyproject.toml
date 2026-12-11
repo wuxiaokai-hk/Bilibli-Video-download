@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bili-dl"
+version = "0.1.0"
+description = "Download Bilibili videos (single parts or whole series) with yt-dlp"
+requires-python = ">=3.9"
+dependencies = ["yt-dlp>=2024.1.0"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+bili-dl = "bili_dl.cli:main"
+
+[tool.setuptools]
+packages = ["bili_dl"]
